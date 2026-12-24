@@ -1,166 +1,305 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d24">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
 
-  <title>Feliz Navidad | DEFENSAIA</title>
+<title>Feliz Navidad | DEFENSAIA</title>
 
-  <script type="module"
-    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
-  </script>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 40%, #26346a 0%, #111a3a 45%, #050918 100%);
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      color: white;
-      text-align: center;
-      background:
-        radial-gradient(circle at 50% 35%, #253b78 0%, #101a3b 45%, #050817 100%);
-    }
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
 
-    .container {
-      width: 100%;
-      max-width: 850px;
-      margin: auto;
-      padding: 35px 18px;
-    }
+.glow {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .22;
+  pointer-events: none;
+}
 
-    .brand {
-      color: #c9b5ff;
-      letter-spacing: 7px;
-      font-size: 17px;
-      font-weight: bold;
-      text-shadow: 0 0 15px #8b5cff;
-    }
+.glow.one {
+  background: #7546ff;
+  top: 5%;
+  left: -150px;
+}
 
-    h1 {
-      margin: 25px 0 10px;
-      font-size: clamp(30px, 7vw, 48px);
-      background: linear-gradient(90deg, #fff, #e5c56b, #bda2ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+.glow.two {
+  background: #d6a64b;
+  bottom: 5%;
+  right: -150px;
+}
 
-    h2 {
-      font-size: 21px;
-      font-weight: normal;
-      color: #e7d7ff;
-    }
+.container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 20px;
+  text-align: center;
+}
 
-    .message {
-      max-width: 580px;
-      margin: 20px auto;
-      color: #d9def7;
-      line-height: 1.7;
-      font-size: 16px;
-    }
+.logo {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 9px;
+  color: #d6c5ff;
+  text-shadow: 0 0 20px #7954ff;
+  margin-bottom: 55px;
+}
 
-    model-viewer {
-      width: 100%;
-      height: 480px;
-      background: transparent;
-      --poster-color: transparent;
-    }
+.ornament {
+  color: #e6c879;
+  font-size: 38px;
+  margin-bottom: 20px;
+  animation: shine 3s infinite ease-in-out;
+}
 
-    .ar-button {
-      position: relative;
-      background: linear-gradient(110deg, #6542c7, #244d9d);
-      border: 1px solid #d5c3ff;
-      color: white;
-      border-radius: 40px;
-      padding: 16px 28px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 0 25px #7055c8;
-    }
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 9vw, 82px);
+  font-weight: 400;
+  line-height: 1.1;
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #f2d58b,
+    #cbb8ff,
+    #ffffff
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
 
-    .ar-button:active {
-      transform: scale(.97);
-    }
+.subtitle {
+  margin-top: 18px;
+  font-size: clamp(17px, 4vw, 25px);
+  letter-spacing: 3px;
+  color: #e4d9ff;
+}
 
-    .signature {
-      margin-top: 30px;
-      font-size: 18px;
-      color: #e6c66e;
-      letter-spacing: 3px;
-      text-shadow: 0 0 15px #c49b43;
-    }
+.line {
+  width: 100px;
+  height: 1px;
+  margin: 35px auto;
+  background: linear-gradient(90deg, transparent, #e6c879, transparent);
+}
 
-    .footer {
-      margin-top: 15px;
-      color: #aeb9d8;
-      font-size: 12px;
-    }
+.message {
+  max-width: 570px;
+  color: #d6dcef;
+  font-size: 17px;
+  line-height: 1.9;
+}
 
-    @media (max-width: 600px) {
-      model-viewer {
-        height: 390px;
-      }
-    }
-  </style>
+.wish {
+  margin-top: 28px;
+  color: #e8cc83;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-style: italic;
+}
+
+.signature {
+  margin-top: 65px;
+  color: #d7c4ff;
+  letter-spacing: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  text-shadow: 0 0 18px #815cff;
+}
+
+.share {
+  margin-top: 35px;
+  padding: 14px 30px;
+  border: 1px solid rgba(225, 203, 255, .65);
+  border-radius: 40px;
+  color: white;
+  background: rgba(105, 76, 180, .25);
+  cursor: pointer;
+  font-size: 15px;
+  transition: .3s;
+}
+
+.share:hover {
+  background: rgba(135, 100, 220, .5);
+  box-shadow: 0 0 25px #7954ff;
+  transform: translateY(-3px);
+}
+
+.footer {
+  margin-top: 55px;
+  color: #8995b7;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+@keyframes shine {
+  0%, 100% { opacity: .65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes shimmer {
+  to { background-position: 250% center; }
+}
+
+@media(max-width: 600px) {
+  .logo { margin-bottom: 40px; }
+  .message { font-size: 15px; }
+  .signature { margin-top: 45px; }
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
 
-    <div class="brand">DEFENSAIA</div>
+<canvas id="snow"></canvas>
 
-    <h1>¡Feliz Navidad!</h1>
+<div class="glow one"></div>
+<div class="glow two"></div>
 
-    <h2>Y Próspero Año Nuevo</h2>
+<main class="container">
 
-    <p class="message">
-      Que esta Navidad esté llena de alegría,
-      esperanza y nuevas oportunidades.
-      Que el próximo año traiga prosperidad,
-      innovación y grandes éxitos.
-    </p>
+  <div class="logo">DEFENSAIA</div>
 
-    <model-viewer
-      id="arbol"
-      src="./arbol_defensaia.glb"
-      alt="Árbol navideño 3D de DEFENSAIA"
-      camera-controls
-      auto-rotate
-      rotation-per-second="15deg"
-      shadow-intensity="1"
-      exposure="1.1"
-      environment-image="neutral"
-      ar
-      ar-modes="webxr scene-viewer quick-look"
-      ar-placement="floor"
-      orientation="0deg 0deg 0deg"
-      scale="1 1 1"
-      camera-orbit="0deg 75deg 3m"
-      min-camera-orbit="auto auto 1m"
-      max-camera-orbit="auto auto 8m"
-      interaction-prompt="auto">
+  <div class="ornament">✦</div>
 
-      <button slot="ar-button" class="ar-button">
-        Ver árbol en mi espacio ✨
-      </button>
+  <h1>Feliz Navidad</h1>
 
-    </model-viewer>
+  <div class="subtitle">
+    Y Próspero Año Nuevo
+  </div>
 
-    <div class="signature">
-      LES DESEA DEFENSAIA
-    </div>
+  <div class="line"></div>
 
-    <div class="footer">
-      Tecnología e innovación para un futuro mejor.
-    </div>
+  <p class="message">
+    Que esta Navidad ilumine sus hogares
+    con alegría, amor y esperanza.
 
-  </main>
+    Que el nuevo año llegue lleno de
+    oportunidades, grandes proyectos
+    y sueños por cumplir.
+  </p>
+
+  <p class="wish">
+    Nuestros mejores deseos para usted y su familia.
+  </p>
+
+  <div class="signature">
+    LES DESEA DEFENSAIA
+  </div>
+
+  <button class="share" onclick="shareCard()">
+    Compartir felicitación ✨
+  </button>
+
+  <div class="footer">
+    INNOVACIÓN · TECNOLOGÍA · FUTURO
+  </div>
+
+</main>
+
+<script>
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let flakes = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  flakes = Array.from({length: 130}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2.5 + 0.7,
+    speed: Math.random() * 1.5 + 0.4,
+    drift: Math.random() * 0.8 - 0.4,
+    opacity: Math.random() * 0.7 + 0.2
+  }));
+}
+
+function animateSnow() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  flakes.forEach(f => {
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
+    ctx.fill();
+
+    f.y += f.speed;
+    f.x += f.drift;
+
+    if (f.y > canvas.height) {
+      f.y = -5;
+      f.x = Math.random() * canvas.width;
+    }
+
+    if (f.x > canvas.width) f.x = 0;
+    if (f.x < 0) f.x = canvas.width;
+  });
+
+  requestAnimationFrame(animateSnow);
+}
+
+window.addEventListener("resize", resize);
+resize();
+animateSnow();
+
+async function shareCard() {
+  const data = {
+    title: "Feliz Navidad - DEFENSAIA",
+    text: "Nuestros mejores deseos para usted y su familia. ¡Feliz Navidad y Próspero Año Nuevo!",
+    url: window.location.href
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(data);
+    } catch (e) {}
+  } else {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      alert("¡Enlace copiado! Ya puedes compartirlo.");
+    } catch (e) {
+      alert("Copia el enlace de la página para compartirlo.");
+    }
+  }
+}
+</script>
+
 </body>
 </html>
