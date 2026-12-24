@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -11,9 +10,13 @@
 
 <meta name="description" content="DEFENSAIA y DIMI ACADEMY te desean una Feliz Navidad y un próspero Año Nuevo.">
 
+<meta property="og:title" content="Feliz Navidad - DEFENSAIA & DIMI ACADEMY">
+<meta property="og:description" content="Una Navidad llena de magia, innovación y esperanza.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alber2286.github.io/defensaia-navidad/">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -21,6 +24,10 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
 }
 
 body {
@@ -52,6 +59,17 @@ body::before {
     to { transform: translateY(-100px); }
 }
 
+/* NIEVE */
+#snowCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* TARJETA */
 .card {
     position: relative;
     width: min(100%, 850px);
@@ -102,6 +120,7 @@ h1 {
     margin-top: 10px;
 }
 
+/* ARBOL 3D */
 .tree-area {
     width: 100%;
     max-width: 520px;
@@ -130,6 +149,7 @@ h1 {
     border-radius: 50%;
 }
 
+/* MENSAJE */
 .message {
     margin-top: 10px;
     max-width: 650px;
@@ -144,6 +164,7 @@ h1 {
     color: #e8c77e;
 }
 
+/* MARCAS */
 .brands {
     margin-top: 30px;
     width: 100%;
@@ -159,8 +180,17 @@ h1 {
     font-size: clamp(21px, 5vw, 34px);
     font-weight: 700;
     letter-spacing: 2px;
-    color: #f0d18a;
-    text-shadow: 0 0 15px #d9a94b55;
+    background: linear-gradient(
+        180deg,
+        #fff5ce,
+        #e8c77e 45%,
+        #a8752c 70%,
+        #fff0b0
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 10px #d9a94b55);
 }
 
 .separator {
@@ -168,6 +198,7 @@ h1 {
     font-size: 25px;
 }
 
+/* ENLACE ACADEMIA */
 .academy-link {
     display: inline-block;
     margin-top: 22px;
@@ -191,21 +222,27 @@ h1 {
     box-shadow: 0 0 28px #e6c16c66;
 }
 
-.ar-button {
-    margin-top: 13px;
-    border: 0;
-    padding: 13px 25px;
-    border-radius: 30px;
-    background: #e6c57d;
-    color: #101722;
+/* COMPARTIR */
+.share-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 34px;
+    border-radius: 40px;
+    border: 1px solid #f5d58a;
+    background: linear-gradient(135deg, #f8e4a9, #bd8b36);
+    color: #17120a;
     font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
     cursor: pointer;
-    font-size: 13px;
+    box-shadow: 0 0 25px #e8c77e55;
+    transition: .3s;
+    font-family: 'Montserrat', sans-serif;
 }
 
-.ar-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
+.share-button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px #f5d58a99;
 }
 
 .footer {
@@ -217,6 +254,7 @@ h1 {
     line-height: 2;
 }
 
+/* MOVILES */
 @media(max-width: 480px) {
     .card {
         padding: 25px 15px 30px;
@@ -232,14 +270,15 @@ h1 {
 
     .brands {
         gap: 10px;
+        flex-direction: column;
     }
 
     .separator {
         display: none;
     }
 
-    .brands {
-        flex-direction: column;
+    .message {
+        padding: 0 5px;
     }
 }
 </style>
@@ -247,13 +286,19 @@ h1 {
 
 <body>
 
+<canvas id="snowCanvas"></canvas>
+
 <main class="card">
 
-    <div class="top-label">UNA NAVIDAD DE INNOVACIÓN Y ESPERANZA</div>
+    <div class="top-label">
+        UNA NAVIDAD DE INNOVACIÓN Y ESPERANZA
+    </div>
 
     <h1>Feliz Navidad</h1>
 
-    <div class="subtitle">Y PRÓSPERO AÑO NUEVO</div>
+    <div class="subtitle">
+        Y PRÓSPERO AÑO NUEVO
+    </div>
 
     <div class="tree-area">
         <canvas id="treeCanvas"></canvas>
@@ -279,8 +324,8 @@ h1 {
        VISITAR DIMI ACADEMY →
     </a>
 
-    <button class="ar-button" id="arButton">
-        ✨ VER EXPERIENCIA 3D
+    <button class="share-button" onclick="shareCard()">
+        ✨ COMPARTIR TARJETA
     </button>
 
     <div class="footer">
@@ -290,6 +335,7 @@ h1 {
 
 </main>
 
+<!-- ARBOL 3D -->
 <script type="module">
 import * as THREE from
 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
@@ -347,7 +393,7 @@ const trunk = new THREE.Mesh(
 trunk.position.y = -1.8;
 tree.add(trunk);
 
-// Capas del árbol
+// CAPAS DEL ARBOL
 for (let i = 0; i < 4; i++) {
     const cone = new THREE.Mesh(
         new THREE.ConeGeometry(1.55 - i * 0.27, 1.55, 48),
@@ -358,7 +404,7 @@ for (let i = 0; i < 4; i++) {
     tree.add(cone);
 }
 
-// Estrella superior
+// ESTRELLA
 const starShape = new THREE.Shape();
 
 for (let i = 0; i < 10; i++) {
@@ -385,7 +431,7 @@ const star = new THREE.Mesh(starGeometry, goldMaterial);
 star.position.y = 2.55;
 tree.add(star);
 
-// Esferas navideñas
+// ESFERAS NAVIDEÑAS
 const colors = [0xffd36b, 0xc62c3b, 0x75c6d6, 0xf8e8b0];
 
 for (let i = 0; i < 34; i++) {
@@ -413,7 +459,7 @@ for (let i = 0; i < 34; i++) {
     tree.add(ball);
 }
 
-// Guirnalda luminosa
+// GUIRNALDA LUMINOSA
 const lights = [];
 
 for (let i = 0; i < 65; i++) {
@@ -438,7 +484,7 @@ for (let i = 0; i < 65; i++) {
     lights.push(light);
 }
 
-// Base
+// BASE DORADA
 const base = new THREE.Mesh(
     new THREE.CylinderGeometry(0.9, 1.05, 0.28, 48),
     goldMaterial
@@ -446,7 +492,7 @@ const base = new THREE.Mesh(
 base.position.y = -2.2;
 tree.add(base);
 
-// Texto de la base
+// TEXTO DEFENSAIA
 function createText(message, size, color) {
     const canvasText = document.createElement('canvas');
     canvasText.width = 1024;
@@ -485,6 +531,7 @@ tree.add(label);
 
 tree.scale.setScalar(1.12);
 
+// AJUSTE RESPONSIVE
 function resize() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
@@ -496,6 +543,7 @@ function resize() {
 
 window.addEventListener('resize', resize);
 
+// ANIMACION
 const clock = new THREE.Clock();
 
 function animate() {
@@ -518,36 +566,124 @@ function animate() {
 }
 
 animate();
+</script>
 
-// Comprobación de realidad aumentada
-const arButton = document.getElementById('arButton');
+<!-- COMPARTIR -->
+<script>
+async function shareCard() {
 
-if (navigator.xr && navigator.xr.isSessionSupported) {
-    navigator.xr.isSessionSupported('immersive-ar')
-    .then(supported => {
-        if (supported) {
-            arButton.textContent = '✨ ACTIVAR REALIDAD AUMENTADA';
-            arButton.onclick = startAR;
+    const shareData = {
+        title: 'Feliz Navidad - DEFENSAIA',
+        text: '🎄✨ ¡Feliz Navidad y próspero Año Nuevo! Comparte esta tarjeta especial de DEFENSAIA y DIMI ACADEMY.',
+        url: 'https://alber2286.github.io/defensaia-navidad/'
+    };
+
+    try {
+        if (navigator.share) {
+            await navigator.share(shareData);
         } else {
-            arButton.textContent = '✨ EXPERIENCIA 3D ACTIVADA';
-            arButton.disabled = true;
+            const whatsapp = 'https://wa.me/?text=' +
+                encodeURIComponent(
+                    shareData.text + ' ' + shareData.url
+                );
+
+            window.open(whatsapp, '_blank');
         }
-    })
-    .catch(() => {
-        arButton.disabled = true;
-        arButton.textContent = 'EXPERIENCIA 3D';
-    });
-} else {
-    arButton.textContent = 'EXPERIENCIA 3D';
-    arButton.disabled = true;
+    } catch (error) {
+        if (error.name !== 'AbortError') {
+            alert('No se pudo compartir la tarjeta.');
+        }
+    }
+}
+</script>
+
+<!-- NIEVE RAPIDA Y MAGICA -->
+<script>
+const snowCanvas = document.getElementById('snowCanvas');
+const ctx = snowCanvas.getContext('2d');
+
+let flakes = [];
+let animationFrame;
+
+function createFlake(randomY = false) {
+    return {
+        x: Math.random() * window.innerWidth,
+        y: randomY ? Math.random() * window.innerHeight : -15,
+        radius: Math.random() * 3.5 + 1,
+        speed: Math.random() * 3.5 + 2.5,
+        drift: Math.random() * 1.5 - 0.75,
+        opacity: Math.random() * 0.65 + 0.3,
+        sparkle: Math.random() > 0.85
+    };
 }
 
-async function startAR() {
-    alert(
-      'La vista 3D está disponible en esta página. ' +
-      'La realidad aumentada requiere un dispositivo y navegador compatibles.'
+function resizeSnow() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    snowCanvas.width = window.innerWidth * ratio;
+    snowCanvas.height = window.innerHeight * ratio;
+
+    snowCanvas.style.width = window.innerWidth + 'px';
+    snowCanvas.style.height = window.innerHeight + 'px';
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    flakes = Array.from(
+        {length: Math.min(220, Math.floor(window.innerWidth / 3))},
+        () => createFlake(true)
     );
 }
+
+function drawSnow() {
+
+    ctx.clearRect(
+        0, 0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    flakes.forEach((flake, i) => {
+
+        flake.y += flake.speed;
+        flake.x += flake.drift +
+            Math.sin(flake.y * 0.015) * 0.5;
+
+        if (flake.y > window.innerHeight + 10) {
+            flakes[i] = createFlake();
+        }
+
+        ctx.beginPath();
+
+        ctx.arc(
+            flake.x,
+            flake.y,
+            flake.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = flake.sparkle
+            ? `rgba(255,220,140,${flake.opacity})`
+            : `rgba(255,255,255,${flake.opacity})`;
+
+        ctx.shadowBlur = flake.sparkle ? 12 : 5;
+
+        ctx.shadowColor = flake.sparkle
+            ? '#ffd878'
+            : '#ffffff';
+
+        ctx.fill();
+    });
+
+    ctx.shadowBlur = 0;
+
+    animationFrame = requestAnimationFrame(drawSnow);
+}
+
+window.addEventListener('resize', resizeSnow);
+
+resizeSnow();
+drawSnow();
 </script>
 
 </body>
