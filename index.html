@@ -5,299 +5,548 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d20">
+<meta name="theme-color" content="#07111d">
 
-<title>Feliz Navidad | DEFENSAIA</title>
+<title>Feliz Navidad | DEFENSAIA & DIMI ACADEMY</title>
+
+<meta name="description" content="DEFENSAIA y DIMI ACADEMY te desean una Feliz Navidad y un próspero Año Nuevo.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  color: white;
-  background:
-    radial-gradient(ellipse at 50% 40%, #26346a 0%, #111a3a 45%, #050918 100%);
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 50% 38%, #18334a 0%, #091725 48%, #030912 100%);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
 }
 
-#snow {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 5;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff 50%, transparent),
+      radial-gradient(2px 2px at 80% 20%, #e8c875 50%, transparent),
+      radial-gradient(1px 1px at 60% 70%, #fff 50%, transparent),
+      radial-gradient(2px 2px at 40% 85%, #e8c875 50%, transparent);
+    background-size: 230px 230px;
+    opacity: .5;
+    animation: stars 12s linear infinite;
 }
 
-.glow {
-  position: fixed;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: .22;
-  pointer-events: none;
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100px); }
 }
 
-.glow.one {
-  background: #7546ff;
-  top: 5%;
-  left: -150px;
+.card {
+    position: relative;
+    width: min(100%, 850px);
+    min-height: 100vh;
+    margin: auto;
+    padding: 35px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 1;
 }
 
-.glow.two {
-  background: #d6a64b;
-  bottom: 5%;
-  right: -150px;
-}
-
-.container {
-  position: relative;
-  z-index: 2;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 45px 20px;
-  text-align: center;
-}
-
-.logo {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 9px;
-  color: #d6c5ff;
-  text-shadow: 0 0 20px #7954ff;
-  margin-bottom: 55px;
-}
-
-.ornament {
-  color: #e6c879;
-  font-size: 38px;
-  margin-bottom: 20px;
-  animation: shine 3s infinite ease-in-out;
+.top-label {
+    color: #e5c77e;
+    font-size: clamp(10px, 2vw, 13px);
+    letter-spacing: 5px;
+    font-weight: 600;
+    margin-top: 12px;
 }
 
 h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(42px, 9vw, 82px);
-  font-weight: 400;
-  line-height: 1.1;
-  background: linear-gradient(
-    120deg,
-    #ffffff,
-    #f2d58b,
-    #cbb8ff,
-    #ffffff
-  );
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 7s linear infinite;
+    margin-top: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 8vw, 67px);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(
+        180deg,
+        #fff5ce 0%,
+        #f4d98b 25%,
+        #c18b32 55%,
+        #fff0b0 75%,
+        #a86d20 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 12px #d8a83c55);
 }
 
 .subtitle {
-  margin-top: 18px;
-  font-size: clamp(17px, 4vw, 25px);
-  letter-spacing: 3px;
-  color: #e4d9ff;
+    color: #f5e5bd;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(16px, 3vw, 23px);
+    letter-spacing: 3px;
+    margin-top: 10px;
 }
 
-.line {
-  width: 100px;
-  height: 1px;
-  margin: 35px auto;
-  background: linear-gradient(90deg, transparent, #e6c879, transparent);
+.tree-area {
+    width: 100%;
+    max-width: 520px;
+    height: clamp(300px, 65vw, 440px);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px auto 0;
+}
+
+#treeCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.tree-shadow {
+    position: absolute;
+    bottom: 12px;
+    width: 190px;
+    height: 30px;
+    background: #e7bb54;
+    opacity: .15;
+    filter: blur(25px);
+    border-radius: 50%;
 }
 
 .message {
-  max-width: 570px;
-  color: #d6dcef;
-  font-size: 17px;
-  line-height: 1.9;
+    margin-top: 10px;
+    max-width: 650px;
+    color: #f4e7ce;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(17px, 3.6vw, 25px);
+    line-height: 1.6;
+    letter-spacing: 1px;
 }
 
-.wish {
-  margin-top: 28px;
-  color: #e8cc83;
-  font-family: Georgia, serif;
-  font-size: 21px;
-  font-style: italic;
+.message span {
+    color: #e8c77e;
 }
 
-.signature {
-  margin-top: 65px;
-  color: #d7c4ff;
-  letter-spacing: 6px;
-  font-size: 17px;
-  font-weight: bold;
-  text-shadow: 0 0 18px #815cff;
+.brands {
+    margin-top: 30px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
 }
 
-.share {
-  margin-top: 35px;
-  padding: 14px 30px;
-  border: 1px solid rgba(225, 203, 255, .65);
-  border-radius: 40px;
-  color: white;
-  background: rgba(105, 76, 180, .25);
-  cursor: pointer;
-  font-size: 15px;
-  transition: .3s;
+.brand {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(21px, 5vw, 34px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #f0d18a;
+    text-shadow: 0 0 15px #d9a94b55;
 }
 
-.share:hover {
-  background: rgba(135, 100, 220, .5);
-  box-shadow: 0 0 25px #7954ff;
-  transform: translateY(-3px);
+.separator {
+    color: #a98142;
+    font-size: 25px;
+}
+
+.academy-link {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 14px 30px;
+    border: 1px solid #d9b76c;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #f7dfa4;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 13px;
+    background: linear-gradient(135deg, #49371966, #b48a3a22);
+    box-shadow: 0 0 22px #d5aa4b20;
+    transition: .3s;
+}
+
+.academy-link:hover {
+    background: linear-gradient(135deg, #d9b76c, #f8e4a9);
+    color: #101722;
+    transform: translateY(-3px);
+    box-shadow: 0 0 28px #e6c16c66;
+}
+
+.ar-button {
+    margin-top: 13px;
+    border: 0;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #e6c57d;
+    color: #101722;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.ar-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
 
 .footer {
-  margin-top: 55px;
-  color: #8995b7;
-  font-size: 12px;
-  letter-spacing: 2px;
+    margin-top: auto;
+    padding-top: 40px;
+    color: #b7a98b;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2;
 }
 
-@keyframes shine {
-  0%, 100% { opacity: .65; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.15); }
-}
+@media(max-width: 480px) {
+    .card {
+        padding: 25px 15px 30px;
+    }
 
-@keyframes shimmer {
-  to { background-position: 250% center; }
-}
+    .top-label {
+        letter-spacing: 3px;
+    }
 
-@media(max-width: 600px) {
-  .logo { margin-bottom: 40px; }
-  .message { font-size: 15px; }
-  .signature { margin-top: 45px; }
+    .tree-area {
+        height: 330px;
+    }
+
+    .brands {
+        gap: 10px;
+    }
+
+    .separator {
+        display: none;
+    }
+
+    .brands {
+        flex-direction: column;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="snow"></canvas>
+<main class="card">
 
-<div class="glow one"></div>
-<div class="glow two"></div>
+    <div class="top-label">UNA NAVIDAD DE INNOVACIÓN Y ESPERANZA</div>
 
-<main class="container">
+    <h1>Feliz Navidad</h1>
 
-  <div class="logo">DEFENSAIA</div>
+    <div class="subtitle">Y PRÓSPERO AÑO NUEVO</div>
 
-  <div class="ornament">✦</div>
+    <div class="tree-area">
+        <canvas id="treeCanvas"></canvas>
+        <div class="tree-shadow"></div>
+    </div>
 
-  <h1>Feliz Navidad</h1>
+    <div class="message">
+        Que la magia de esta Navidad ilumine tu hogar
+        y que el nuevo año esté lleno de
+        <span>éxitos, sueños y nuevas oportunidades.</span>
+    </div>
 
-  <div class="subtitle">
-    Y Próspero Año Nuevo
-  </div>
+    <div class="brands">
+        <div class="brand">DEFENSAIA</div>
+        <div class="separator">✦</div>
+        <div class="brand">DIMI ACADEMY</div>
+    </div>
 
-  <div class="line"></div>
+    <a class="academy-link"
+       href="https://dimiacademy.com/"
+       target="_blank"
+       rel="noopener noreferrer">
+       VISITAR DIMI ACADEMY →
+    </a>
 
-  <p class="message">
-    Que esta Navidad ilumine sus hogares
-    con alegría, amor y esperanza.
+    <button class="ar-button" id="arButton">
+        ✨ VER EXPERIENCIA 3D
+    </button>
 
-    Que el nuevo año llegue lleno de
-    oportunidades, grandes proyectos
-    y sueños por cumplir.
-  </p>
-
-  <p class="wish">
-    Nuestros mejores deseos para usted y su familia.
-  </p>
-
-  <div class="signature">
-    LES DESEA DEFENSAIA
-  </div>
-
-  <button class="share" onclick="shareCard()">
-    Compartir felicitación ✨
-  </button>
-
-  <div class="footer">
-    INNOVACIÓN · TECNOLOGÍA · FUTURO
-  </div>
+    <div class="footer">
+        TECNOLOGÍA · INNOVACIÓN · EDUCACIÓN<br>
+        DEFENSAIA © 2026
+    </div>
 
 </main>
 
-<script>
-const canvas = document.getElementById("snow");
-const ctx = canvas.getContext("2d");
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-let flakes = [];
+const canvas = document.getElementById('treeCanvas');
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+    38,
+    canvas.clientWidth / canvas.clientHeight,
+    0.1,
+    100
+);
+
+camera.position.set(0, 3.2, 10);
+
+const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+scene.add(new THREE.AmbientLight(0xffffff, 2));
+
+const goldLight = new THREE.PointLight(0xffd477, 120, 20);
+goldLight.position.set(3, 5, 4);
+scene.add(goldLight);
+
+const tree = new THREE.Group();
+scene.add(tree);
+
+const greenMaterial = new THREE.MeshStandardMaterial({
+    color: 0x07583c,
+    roughness: 0.75,
+    metalness: 0.1
+});
+
+const goldMaterial = new THREE.MeshStandardMaterial({
+    color: 0xf2c75e,
+    metalness: 0.8,
+    roughness: 0.22,
+    emissive: 0x8b5811,
+    emissiveIntensity: 0.35
+});
+
+const trunk = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.3, 0.9, 12),
+    new THREE.MeshStandardMaterial({color: 0x70411f})
+);
+trunk.position.y = -1.8;
+tree.add(trunk);
+
+// Capas del árbol
+for (let i = 0; i < 4; i++) {
+    const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(1.55 - i * 0.27, 1.55, 48),
+        greenMaterial
+    );
+
+    cone.position.y = -0.95 + i * 0.85;
+    tree.add(cone);
+}
+
+// Estrella superior
+const starShape = new THREE.Shape();
+
+for (let i = 0; i < 10; i++) {
+    const angle = Math.PI / 2 + i * Math.PI / 5;
+    const radius = i % 2 === 0 ? 0.42 : 0.19;
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    if (i === 0) starShape.moveTo(x, y);
+    else starShape.lineTo(x, y);
+}
+
+starShape.closePath();
+
+const starGeometry = new THREE.ExtrudeGeometry(starShape, {
+    depth: 0.12,
+    bevelEnabled: true,
+    bevelThickness: 0.04,
+    bevelSize: 0.03,
+    bevelSegments: 3
+});
+
+const star = new THREE.Mesh(starGeometry, goldMaterial);
+star.position.y = 2.55;
+tree.add(star);
+
+// Esferas navideñas
+const colors = [0xffd36b, 0xc62c3b, 0x75c6d6, 0xf8e8b0];
+
+for (let i = 0; i < 34; i++) {
+    const y = -1.5 + Math.random() * 3.7;
+    const radius = 1.45 - ((y + 1.5) / 4) * 1.2;
+    const angle = Math.random() * Math.PI * 2;
+
+    const ball = new THREE.Mesh(
+        new THREE.SphereGeometry(0.075 + Math.random() * 0.045, 16, 16),
+        new THREE.MeshStandardMaterial({
+            color: colors[i % colors.length],
+            metalness: 0.7,
+            roughness: 0.2,
+            emissive: colors[i % colors.length],
+            emissiveIntensity: 0.22
+        })
+    );
+
+    ball.position.set(
+        Math.cos(angle) * radius,
+        y,
+        Math.sin(angle) * radius
+    );
+
+    tree.add(ball);
+}
+
+// Guirnalda luminosa
+const lights = [];
+
+for (let i = 0; i < 65; i++) {
+    const y = -1.65 + (i / 65) * 3.7;
+    const radius = 1.4 - ((y + 1.65) / 4) * 1.15;
+    const angle = i * 0.65;
+
+    const light = new THREE.Mesh(
+        new THREE.SphereGeometry(0.035, 10, 10),
+        new THREE.MeshBasicMaterial({
+            color: i % 3 === 0 ? 0xffdf87 : 0xfff2c0
+        })
+    );
+
+    light.position.set(
+        Math.cos(angle) * radius,
+        y,
+        Math.sin(angle) * radius
+    );
+
+    tree.add(light);
+    lights.push(light);
+}
+
+// Base
+const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.9, 1.05, 0.28, 48),
+    goldMaterial
+);
+base.position.y = -2.2;
+tree.add(base);
+
+// Texto de la base
+function createText(message, size, color) {
+    const canvasText = document.createElement('canvas');
+    canvasText.width = 1024;
+    canvasText.height = 256;
+
+    const ctx = canvasText.getContext('2d');
+    ctx.clearRect(0, 0, 1024, 256);
+    ctx.font = `bold ${size}px Georgia`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = color;
+    ctx.shadowColor = '#ffdb83';
+    ctx.shadowBlur = 15;
+    ctx.fillText(message, 512, 128);
+
+    const texture = new THREE.CanvasTexture(canvasText);
+    texture.colorSpace = THREE.SRGBColorSpace;
+
+    const material = new THREE.MeshBasicMaterial({
+        map: texture,
+        transparent: true,
+        side: THREE.DoubleSide
+    });
+
+    const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.3, 0.58),
+        material
+    );
+
+    return mesh;
+}
+
+const label = createText('DEFENSAIA', 110, '#f5d58a');
+label.position.set(0, -2.19, 0.93);
+tree.add(label);
+
+tree.scale.setScalar(1.12);
 
 function resize() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
 
-  flakes = Array.from({length: 130}, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    r: Math.random() * 2.5 + 0.7,
-    speed: Math.random() * 1.5 + 0.4,
-    drift: Math.random() * 0.8 - 0.4,
-    opacity: Math.random() * 0.7 + 0.2
-  }));
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
 }
 
-function animateSnow() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+window.addEventListener('resize', resize);
 
-  flakes.forEach(f => {
-    ctx.beginPath();
-    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
-    ctx.fill();
+const clock = new THREE.Clock();
 
-    f.y += f.speed;
-    f.x += f.drift;
+function animate() {
+    requestAnimationFrame(animate);
 
-    if (f.y > canvas.height) {
-      f.y = -5;
-      f.x = Math.random() * canvas.width;
-    }
+    const t = clock.getElapsedTime();
 
-    if (f.x > canvas.width) f.x = 0;
-    if (f.x < 0) f.x = canvas.width;
-  });
+    tree.rotation.y = Math.sin(t * 0.35) * 0.14;
+    star.rotation.y = Math.sin(t * 0.8) * 0.15;
 
-  requestAnimationFrame(animateSnow);
+    lights.forEach((light, i) => {
+        light.material.color.setHex(
+            Math.sin(t * 3 + i) > 0
+            ? 0xffd36b
+            : 0xfff5d4
+        );
+    });
+
+    renderer.render(scene, camera);
 }
 
-window.addEventListener("resize", resize);
-resize();
-animateSnow();
+animate();
 
-async function shareCard() {
-  const data = {
-    title: "Feliz Navidad - DEFENSAIA",
-    text: "Nuestros mejores deseos para usted y su familia. ¡Feliz Navidad y Próspero Año Nuevo!",
-    url: window.location.href
-  };
+// Comprobación de realidad aumentada
+const arButton = document.getElementById('arButton');
 
-  if (navigator.share) {
-    try {
-      await navigator.share(data);
-    } catch (e) {}
-  } else {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      alert("¡Enlace copiado! Ya puedes compartirlo.");
-    } catch (e) {
-      alert("Copia el enlace de la página para compartirlo.");
-    }
-  }
+if (navigator.xr && navigator.xr.isSessionSupported) {
+    navigator.xr.isSessionSupported('immersive-ar')
+    .then(supported => {
+        if (supported) {
+            arButton.textContent = '✨ ACTIVAR REALIDAD AUMENTADA';
+            arButton.onclick = startAR;
+        } else {
+            arButton.textContent = '✨ EXPERIENCIA 3D ACTIVADA';
+            arButton.disabled = true;
+        }
+    })
+    .catch(() => {
+        arButton.disabled = true;
+        arButton.textContent = 'EXPERIENCIA 3D';
+    });
+} else {
+    arButton.textContent = 'EXPERIENCIA 3D';
+    arButton.disabled = true;
+}
+
+async function startAR() {
+    alert(
+      'La vista 3D está disponible en esta página. ' +
+      'La realidad aumentada requiere un dispositivo y navegador compatibles.'
+    );
 }
 </script>
 
