@@ -1,49 +1,166 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07152f">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d24">
+
   <title>Feliz Navidad | DEFENSAIA</title>
-  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <script type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
   <style>
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% 25%,#193a70,#071329 65%,#030817);color:#fff;font-family:Arial,sans-serif;min-height:100vh;text-align:center}
-    main{max-width:760px;margin:auto;padding:24px 16px 34px}
-    .brand{letter-spacing:.22em;font-weight:800;color:#e5c16d;margin:8px 0 4px}
-    h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.5rem);line-height:1.05;margin:12px 0;color:#f5d98c;text-shadow:0 0 18px #c18a38}
-    h2{font-size:1.25rem;font-weight:500;margin:0 0 12px}
-    p{color:#dce7ff;line-height:1.55}
-    model-viewer{width:100%;height:min(62vh,560px);min-height:360px;background:transparent;--poster-color:transparent}
-    .hint{font-size:.9rem;color:#b9c9e8;margin:4px auto 14px}
-    .ar{border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(110deg,#d8ad52,#f5df9b);color:#102044;font-weight:800;font-size:1rem;box-shadow:0 8px 28px #0007}
-    .footer{font-size:.8rem;color:#9eb1d5;margin-top:22px}
-    .snow{position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:37px 37px}
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 35%, #253b78 0%, #101a3b 45%, #050817 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+      padding: 35px 18px;
+    }
+
+    .brand {
+      color: #c9b5ff;
+      letter-spacing: 7px;
+      font-size: 17px;
+      font-weight: bold;
+      text-shadow: 0 0 15px #8b5cff;
+    }
+
+    h1 {
+      margin: 25px 0 10px;
+      font-size: clamp(30px, 7vw, 48px);
+      background: linear-gradient(90deg, #fff, #e5c56b, #bda2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: 21px;
+      font-weight: normal;
+      color: #e7d7ff;
+    }
+
+    .message {
+      max-width: 580px;
+      margin: 20px auto;
+      color: #d9def7;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 480px;
+      background: transparent;
+      --poster-color: transparent;
+    }
+
+    .ar-button {
+      position: relative;
+      background: linear-gradient(110deg, #6542c7, #244d9d);
+      border: 1px solid #d5c3ff;
+      color: white;
+      border-radius: 40px;
+      padding: 16px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 25px #7055c8;
+    }
+
+    .ar-button:active {
+      transform: scale(.97);
+    }
+
+    .signature {
+      margin-top: 30px;
+      font-size: 18px;
+      color: #e6c66e;
+      letter-spacing: 3px;
+      text-shadow: 0 0 15px #c49b43;
+    }
+
+    .footer {
+      margin-top: 15px;
+      color: #aeb9d8;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      model-viewer {
+        height: 390px;
+      }
+    }
   </style>
 </head>
+
 <body>
-<div class="snow"></div>
-<main>
-  <div class="brand">DEFENSAIA</div>
-  <h1>Feliz Navidad</h1>
-  <h2>y Próspero Año Nuevo</h2>
-  <p>Que esta Navidad esté llena de alegría y que el nuevo año llegue con oportunidades, éxitos y prosperidad.</p>
-  <model-viewer
-    src="./arbol_defensaia.glb"
-    alt="Árbol navideño 3D de DEFENSAIA"
-    ar
-    ar-modes="webxr scene-viewer quick-look"
-    ar-placement="floor"
-    camera-controls
-    auto-rotate
-    rotation-per-second="18deg"
-    shadow-intensity="1"
-    exposure="1.1"
-    environment-image="neutral">
-    <button slot="ar-button" class="ar">Ver árbol en mi espacio (AR)</button>
-  </model-viewer>
-  <div class="hint">Pulsa el botón para colocar el árbol sobre una superficie real. En dispositivos compatibles se abrirá la experiencia de realidad aumentada.</div>
-  <p><strong>Con nuestros mejores deseos,</strong><br><span class="brand">DEFENSAIA</span></p>
-  <div class="footer">Tecnología que conecta. Innovación que inspira.</div>
-</main>
+  <main class="container">
+
+    <div class="brand">DEFENSAIA</div>
+
+    <h1>¡Feliz Navidad!</h1>
+
+    <h2>Y Próspero Año Nuevo</h2>
+
+    <p class="message">
+      Que esta Navidad esté llena de alegría,
+      esperanza y nuevas oportunidades.
+      Que el próximo año traiga prosperidad,
+      innovación y grandes éxitos.
+    </p>
+
+    <model-viewer
+      id="arbol"
+      src="./arbol_defensaia.glb"
+      alt="Árbol navideño 3D de DEFENSAIA"
+      camera-controls
+      auto-rotate
+      rotation-per-second="15deg"
+      shadow-intensity="1"
+      exposure="1.1"
+      environment-image="neutral"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-placement="floor"
+      orientation="0deg 0deg 0deg"
+      scale="1 1 1"
+      camera-orbit="0deg 75deg 3m"
+      min-camera-orbit="auto auto 1m"
+      max-camera-orbit="auto auto 8m"
+      interaction-prompt="auto">
+
+      <button slot="ar-button" class="ar-button">
+        Ver árbol en mi espacio ✨
+      </button>
+
+    </model-viewer>
+
+    <div class="signature">
+      LES DESEA DEFENSAIA
+    </div>
+
+    <div class="footer">
+      Tecnología e innovación para un futuro mejor.
+    </div>
+
+  </main>
 </body>
 </html>
