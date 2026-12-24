@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07152f">
+  <title>Feliz Navidad | DEFENSAIA</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% 25%,#193a70,#071329 65%,#030817);color:#fff;font-family:Arial,sans-serif;min-height:100vh;text-align:center}
+    main{max-width:760px;margin:auto;padding:24px 16px 34px}
+    .brand{letter-spacing:.22em;font-weight:800;color:#e5c16d;margin:8px 0 4px}
+    h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.5rem);line-height:1.05;margin:12px 0;color:#f5d98c;text-shadow:0 0 18px #c18a38}
+    h2{font-size:1.25rem;font-weight:500;margin:0 0 12px}
+    p{color:#dce7ff;line-height:1.55}
+    model-viewer{width:100%;height:min(62vh,560px);min-height:360px;background:transparent;--poster-color:transparent}
+    .hint{font-size:.9rem;color:#b9c9e8;margin:4px auto 14px}
+    .ar{border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(110deg,#d8ad52,#f5df9b);color:#102044;font-weight:800;font-size:1rem;box-shadow:0 8px 28px #0007}
+    .footer{font-size:.8rem;color:#9eb1d5;margin-top:22px}
+    .snow{position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:37px 37px}
+  </style>
+</head>
+<body>
+<div class="snow"></div>
+<main>
+  <div class="brand">DEFENSAIA</div>
+  <h1>Feliz Navidad</h1>
+  <h2>y Próspero Año Nuevo</h2>
+  <p>Que esta Navidad esté llena de alegría y que el nuevo año llegue con oportunidades, éxitos y prosperidad.</p>
+  <model-viewer
+    src="./arbol_defensaia.glb"
+    alt="Árbol navideño 3D de DEFENSAIA"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    ar-placement="floor"
+    camera-controls
+    auto-rotate
+    rotation-per-second="18deg"
+    shadow-intensity="1"
+    exposure="1.1"
+    environment-image="neutral">
+    <button slot="ar-button" class="ar">Ver árbol en mi espacio (AR)</button>
+  </model-viewer>
+  <div class="hint">Pulsa el botón para colocar el árbol sobre una superficie real. En dispositivos compatibles se abrirá la experiencia de realidad aumentada.</div>
+  <p><strong>Con nuestros mejores deseos,</strong><br><span class="brand">DEFENSAIA</span></p>
+  <div class="footer">Tecnología que conecta. Innovación que inspira.</div>
+</main>
+</body>
+</html>
